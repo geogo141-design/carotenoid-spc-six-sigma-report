@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五大類胡蘿蔔素產品 — SPC 統計製程管制與六標準差分析報告</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --code-foreground: #0f172a;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #0f172a;
+      --secondary-foreground: #e2e8f0;
+      --code-foreground: #e2e8f0;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #22d3ee;
+      --chart-3: #a78bfa;
+      --chart-4: #fb923c;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    svg text {
+      font-size: 12px;
+      user-select: none;
+    }
+    .table-row-hover:hover {
+      background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+    }
+    .active-row {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      outline: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    .top-tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .top-tab-idle {
+      background-color: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .top-tab-idle:hover {
+      background-color: var(--secondary);
+    }
+    .report-prose h2 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.6rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+    .report-prose h3 { font-size: 0.98rem; font-weight: 600; margin-top: 1.1rem; margin-bottom: 0.45rem; }
+    .report-prose p, .report-prose li { font-size: 0.875rem; line-height: 1.65; }
+    .report-prose ul, .report-prose ol { padding-left: 1.25rem; margin-bottom: 0.75rem; list-style-position: outside; }
+    .report-prose ul { list-style-type: disc; }
+    .report-prose ol { list-style-type: decimal; }
+    .report-prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; padding: 0.1rem 0.35rem; border-radius: 0.25rem; background: var(--secondary); color: var(--code-foreground); }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- 頁首標題與主操作 -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-sm">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            Q4-KQ-05 品質分析
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">
+            I-MR 管制圖 (n=1) · 單邊規格能力分析 · 公開分享版
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          五大類胡蘿蔔素產品 — SPC 與六標準差（6σ）分析報告
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          涵蓋 5 份彙整工作簿、共 59 個生產批次與 81 張線上送樣檢驗單；所有指標由瀏覽器即時運算，無須登入即可瀏覽與下載資料。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnThemeToggle" type="button"
+          class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+          切換深色主題
+        </button>
+        <button id="btnExportSpecCsv" type="button"
+          class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          匯出規格能力 (.csv)
+        </button>
+        <button id="btnExportAllCsv" type="button"
+          class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+          匯出全參數界限 (.csv)
+        </button>
+        <button id="btnExportRawCsv" type="button"
+          class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+          匯出 59 批原始數據 (.csv)
+        </button>
+      </div>
+    </header>
+
+    <!-- 三大主頁籤切換 -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="報告檢視模式">
+      <button type="button" data-view="dashboard" class="top-tab-btn top-tab-active px-4 py-2 rounded-lg text-sm font-semibold border whitespace-nowrap transition cursor-pointer">
+        1. 互動式 SPC / 6σ 儀表板
+      </button>
+      <button type="button" data-view="report" class="top-tab-btn top-tab-idle px-4 py-2 rounded-lg text-sm font-semibold border whitespace-nowrap transition cursor-pointer">
+        2. 完整技術分析報告
+      </button>
+      <button type="button" data-view="data" class="top-tab-btn top-tab-idle px-4 py-2 rounded-lg text-sm font-semibold border whitespace-nowrap transition cursor-pointer">
+        3. 原始 Excel 與全批次資料下載
+      </button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- 檢視 1：互動式儀表板 -->
+    <!-- ================================================================ -->
+    <main id="view-dashboard" class="space-y-5">
+      <!-- 全廠核心 KPI 摘要列 -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 shadow-sm">
+          <p class="text-xs text-[var(--muted-foreground)]">納管總批數 / 送樣單</p>
+          <p id="kpiTotalLots" class="text-2xl font-bold tabular-nums">—</p>
+          <p class="text-xs text-[var(--muted-foreground)]">5 大產品線 · 100% 數據核驗</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 shadow-sm">
+          <p class="text-xs text-[var(--muted-foreground)]">規格 CTQ 指標總數</p>
+          <p id="kpiSpecCount" class="text-2xl font-bold tabular-nums">—</p>
+          <p class="text-xs text-[var(--muted-foreground)]">皆為單邊規格（Cp/Pp 為 N/A）</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 shadow-sm">
+          <p class="text-xs text-[var(--muted-foreground)]">六標準差達標率 (Ppk ≥ 1.33)</p>
+          <p id="kpiPassRate" class="text-2xl font-bold tabular-nums">—</p>
+          <p id="kpiPassSub" class="text-xs text-[var(--muted-foreground)]">—</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 shadow-sm">
+          <p class="text-xs text-[var(--muted-foreground)]">偵測特殊原因異常批數</p>
+          <p id="kpiOocLots" class="text-2xl font-bold tabular-nums">—</p>
+          <p class="text-xs text-[var(--muted-foreground)]">規格 CTQ Rule 1~4 失控點</p>
+        </div>
+      </section>
+
+      <!-- 跨產品六標準差能力總覽矩陣 -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">跨產品六標準差製程能力總覽矩陣（點擊任一列切換下方管制圖）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              以長期整體能力 Ppk 評級：A+ (≥2.00) · A (1.67–2.00) · B (1.33–1.67) · C (1.00–1.33) · D (&lt;1.00)。註：N &lt; 20 屬初期基準試算，N=5/7 另標示「試算」。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-1.5">
+              篩選等級：
+              <select id="matrixFilterGrade" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-md px-2 py-1 text-xs">
+                <option value="ALL">全部指標 (12)</option>
+                <option value="WARN">優先改善 (Ppk &lt; 1.67)</option>
+                <option value="C_BELOW">低於 B 級 (Ppk &lt; 1.33)</option>
+                <option value="OOC">含 SPC 異常</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-[var(--border)] rounded-lg">
+          <table class="w-full text-xs text-left border-collapse min-w-[920px]">
+            <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">產品線 (批數)</th>
+                <th class="px-3 py-2.5 font-semibold">規格 CTQ 項目</th>
+                <th class="px-3 py-2.5 font-semibold text-right">規格界限</th>
+                <th class="px-3 py-2.5 font-semibold text-right">均值 X̄</th>
+                <th class="px-3 py-2.5 font-semibold text-right">組內 σ̂</th>
+                <th class="px-3 py-2.5 font-semibold text-right">整體 s</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Cpk (短期)</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Ppk (長期)</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Z_LT (3Ppk)</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Z_6σ (+1.5)</th>
+                <th class="px-3 py-2.5 font-semibold text-right">DPMO_LT</th>
+                <th class="px-3 py-2.5 font-semibold text-center">等級</th>
+                <th class="px-3 py-2.5 font-semibold text-center">SPC 狀態</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 產品與參數切換控制列 + 管制圖 -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" id="productTabs"></div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-1.5">
+              檢驗／監控參數：
+              <select id="paramSelect" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-md px-2.5 py-1.5 text-xs font-medium min-w-[200px]"></select>
+            </label>
+            <label class="text-[var(--muted-foreground)] flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="toggleExcludeOoc" type="checkbox" class="accent-[var(--primary)]" />
+              剔除 Rule 1 超限點試算內控界限
+            </label>
+          </div>
+        </div>
+
+        <div id="selectedStatsBar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-8 space-y-3 min-w-0">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <h3 id="iChartTitle" class="font-semibold">I 個別值管制圖</h3>
+                <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+                  <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background: var(--chart-1)"></span>正常受控</span>
+                  <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background: var(--warning)"></span>Rule 2/3/4 預警</span>
+                  <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background: var(--error)"></span>Rule 1 超限失控</span>
+                </div>
+              </div>
+              <div id="iChartContainer" class="w-full overflow-x-auto relative"></div>
+            </div>
+
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <h3 id="mrChartTitle" class="font-semibold">MR 移動全距管制圖</h3>
+                <span id="mrLimitText" class="text-[var(--muted-foreground)] tabular-nums">—</span>
+              </div>
+              <div id="mrChartContainer" class="w-full overflow-x-auto relative"></div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-4 flex flex-col gap-3 min-w-0">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+              <h3 class="text-xs font-semibold">製程分佈擬合 vs 規格／建議內控界限</h3>
+              <div id="distChartContainer" class="w-full overflow-x-auto"></div>
+              <div id="engLimitNote" class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed"></div>
+            </div>
+
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2 flex-1">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold">選取批次詳細檢驗資訊</h3>
+                <span id="lotDetailBadge" class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)]">點擊圖上節點檢視</span>
+              </div>
+              <div id="lotDetailBody" class="text-xs space-y-1.5 text-[var(--muted-foreground)]"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
+          <div class="lg:col-span-5 bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+            <h3 class="text-xs font-semibold">Nelson Rules 異常診斷清單（當前參數）</h3>
+            <div id="oocList" class="text-xs space-y-1.5"></div>
+          </div>
+          <div class="lg:col-span-7 bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-2 min-w-0">
+            <h3 class="text-xs font-semibold">逐批實測數值與管制指標明細（點擊列同步高亮）</h3>
+            <div class="overflow-x-auto max-h-64 overflow-y-auto border border-[var(--border)] rounded">
+              <table class="w-full text-xs text-left border-collapse min-w-[520px]">
+                <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)] sticky top-0 border-b border-[var(--border)]">
+                  <tr>
+                    <th class="px-2.5 py-2">#</th>
+                    <th class="px-2.5 py-2">批號</th>
+                    <th class="px-2.5 py-2">檢驗日期</th>
+                    <th class="px-2.5 py-2 text-right">實測值 Xᵢ</th>
+                    <th class="px-2.5 py-2 text-right">MRᵢ</th>
+                    <th class="px-2.5 py-2 text-right">組內 Z</th>
+                    <th class="px-2.5 py-2">判定 / 規則</th>
+                  </tr>
+                </thead>
+                <tbody id="lotTableBody" class="divide-y divide-[var(--border)]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- 檢視 2：完整技術分析報告 -->
+    <!-- ================================================================ -->
+    <section id="view-report" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-7 shadow-sm report-prose space-y-4">
+      <div class="border-l-4 pl-4 py-1" style="border-color: var(--primary); background: color-mix(in srgb, var(--primary) 6%, transparent);">
+        <p class="font-semibold">核心結論摘要</p>
+        <p class="text-[var(--muted-foreground)]">
+          全廠 5 大類胡蘿蔔素產品共 59 批次（81 張線上送樣檢驗單）之純度皆達 A 級以上，重金屬與微生物全數合格。<strong>整體規格達標率 83.3%（10 / 12 項達 Ppk ≥ 1.33）</strong>，兩大優先改善目標為 <strong>5%EM-PF (8BE05D) 色價（Ppk = 1.30，C 級）</strong>與 <strong>5%WSC-CC 乾燥減重 LOD（Ppk = 1.16，C 級）</strong>。
+        </p>
+      </div>
+
+      <h2>一、統計方法論與能力評定標準</h2>
+      <ul>
+        <li><strong>個別值－移動全距管制圖（I-MR）</strong>：適用於化工逐批獨立檢驗（子組大小 <code>n = 1</code>），<code>σ̂_within = MR̄ / 1.128</code>，<code>UCL_I / LCL_I = X̄ ± 2.6596 × MR̄</code>，<code>UCL_MR = 3.267 × MR̄</code>。物理非負量（殘留溶劑、粒徑、黏度、濁度、ΔE）若 LCL 計算值小於 0 則截斷為 0。</li>
+        <li><strong>Nelson Rules 1–4 異常判讀</strong>：Rule 1（超出 ±3σ 或 MR 上限）、Rule 2（連續 ≥8 點同側偏移；小樣本 ≥6 點）、Rule 3（連續 ≥6 點單調趨勢；小樣本 ≥4 點）、Rule 4（連續 3 點中 2 點同側超過 ±2σ）。</li>
+        <li><strong>為何雙邊 Cp / Pp 為 N/A</strong>：立弘品管表單 <code>Q4-KQ-05</code> 定量規格皆為單邊界限（<code>Min.</code> 或 <code>Max.</code>），故以單邊能力指標 <code>Cpk</code>（短期組內）、<code>Ppk</code>（長期整體）、<code>Z_LT = 3 × Ppk</code>、含 Motorola +1.5σ 偏移之 <code>Z_6σ = Z_LT + 1.5</code> 及單尾 <code>DPMO_LT</code> 評定等級：<strong>A+ (≥2.00)</strong>、<strong>A (1.67–2.00)</strong>、<strong>B (1.33–1.67)</strong>、<strong>C (1.00–1.33)</strong>、<strong>D (&lt;1.00)</strong>。</li>
+      </ul>
+
+      <h2>二、關鍵診斷：短期 Cpk 遠高於長期 Ppk（跨批／跨戰役偏移）</h2>
+      <ul>
+        <li><code>5%WSC-CC</code> 乾燥減重 LOD：<code>Cpk = 1.95 → Ppk = 1.16</code>（偏移損失達 <strong>40.5%</strong>），主因為 2025/03 與 2025/11 兩波生產條件不同。</li>
+        <li><code>5%WSC-CC</code> 色價 CI：<code>Cpk = 4.71 → Ppk = 2.99</code>，單批異常 <code>7BP05C282511</code> 拉低長期能力。</li>
+        <li><code>10%FT-Red-PF</code> 色價 CI：<code>Cpk = 4.62 → Ppk = 2.92</code>，首批啟動異常 <code>8BE10P602512</code> 與後期配方階躍影響。</li>
+        <li><code>LYC 10%WSC-PF</code> 純度：<code>Cpk = 5.69 → Ppk = 2.40</code>，前 4 批爬升後穩定於 <code>11.87%</code>。</li>
+      </ul>
+
+      <h2>三、五大產品 SPC 失控點與根因深度診斷</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <h3 class="!mt-0">1. 5%WSC-CC（半成品粉體，N=16）</h3>
+          <ul>
+            <li><strong>重大失控批 <code>7BP05C282511</code></strong>：同批色價驟降至 <code>94.71</code>（&lt;LCL 98.41）、濁度暴跌 <code>75.248</code>、粒徑 <code>d50 = 0.752 μm</code>、反射色差 <code>20R ΔE = 5.40</code>，屬單批乳化／均質失效。</li>
+            <li><strong>跨戰役偏移</strong>：2025/03 → 2025/11，<code>LOD</code> 由 <code>4.07%</code> 降至 <code>3.49%</code>（<code>C22 = 4.55%</code> 超限）；<code>&lt;100 mesh</code> 細粉率由 <code>19.28%</code> 飆升至 <strong><code>34.39%</code></strong>。</li>
+            <li><strong>過度研磨與殘留溶劑</strong>：<code>C31</code> 起研磨由 6 道增至 9 道使 <code>20R ΔE</code> 階躍至 <code>3.91–4.40</code>；末批 <code>C36</code> 正庚烷飆至 <code>164.33 ppm</code>。</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <h3 class="!mt-0">2. 5%EM-PF 8BE05D（成品乳化液，N=12）</h3>
+          <ul>
+            <li><strong>全廠頭號改善瓶頸</strong>：色價 <code>CI</code> 均值 <code>86.64</code>（LSL=80），長期 <strong><code>Ppk = 1.30</code>（C 級，DPMO ≈ 49）</strong>。</li>
+            <li><strong>關鍵異常批 <code>8BE05D152610</code></strong>：色價跌至 <code>83.48</code>，同批 <code>LOD</code> 達最高 <code>30.34%</code>、濁度暴跌至 <code>73.854</code>，明確指向調配水分或投料當量誤差。</li>
+            <li><strong>黏度與尾端粒徑</strong>：黏度橫跨 <code>537–1336 cps</code>（CV ≈ 25%）；末批 <code>D21</code> 出現 <code>d90 = 1.93 μm</code> 與穿透色差 <code>(T) 5ppm ΔE = 5.99</code>。</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <h3 class="!mt-0">3. 5%EM-BT-PF 8BE05T（成品乳化液，N=5 試算）</h3>
+          <ul>
+            <li><strong>極穩定但樣本數不足</strong>：純度與色價高度集中（CI <code>89.75–90.40</code>），屬初期試算基準，需持續累積至 <code>N ≥ 20–25</code>。</li>
+            <li><strong>長間隔復產漂移 <code>8BE05T232611</code></strong>：停機逾 5 個月復產後，<code>TB</code> 跳升至 <code>83.848</code>、<code>LOD = 30.04%</code>、<code>AW = 0.8513</code>、<code>(T) 5ppm ΔE = 4.15</code>（對 <code>1080612</code> 達 <code>10.51</code>），生菌數出現實測 <code>2.0×10² CFU/g</code>。</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <h3 class="!mt-0">4. 10%FT-Red-PF（成品乳化液，N=19）</h3>
+          <ul>
+            <li><strong>啟動異常批 <code>8BE10P602512</code></strong>：色價 <code>96.22</code>（&lt;LCL 99.60）、黏度暴衝至 <strong><code>5124 cps</code></strong>（其餘 18 批僅 <code>737–1765 cps</code>）、<code>d50=0.695 / d90=3.61 μm</code>。</li>
+            <li><strong>2026/08 配方階躍偏移（Nelson Rule 2）</strong>：自 <code>P72</code> 起水活性 <code>AW</code> 由 <code>0.9048</code> 驟降至 <strong><code>0.8396</code></strong>（連續 8 點低於 CL），同步伴隨 <code>LOD</code> 降至 <code>30.53%</code>、<code>d50</code> 粗化至 <code>0.491 μm</code>、<code>(T)5ppm ΔE</code> 升至 <code>4.04</code> 與離心沉澱傾向增加。</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5 md:col-span-2">
+          <h3 class="!mt-0">5. LYC 10%WSC-PF（半成品粉體，N=7 試算）</h3>
+          <ul>
+            <li><strong>連續 3 天生產粒徑單調粗化</strong>：<code>P29 → P35</code> 期間，粒徑 <code>d50</code> 由 <code>0.517 μm</code> 攀升至 <strong><code>0.883 μm</code></strong>，<code>P33</code> 之 <code>d90</code> 飆至 <strong><code>6.15 μm</code></strong>，研磨介質磨耗或均質閥溫升退化跡象明顯。</li>
+            <li>末批 <code>P35</code> 色價跳升至 <code>120.64</code>，後兩批 <code>LOD</code> 升至 <code>4.24% / 4.18%</code>（距上限 5.0% 裕度收窄）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>四、備註監控項：廠內建議工程內控界限</h2>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-lg">
+        <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+          <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+            <tr>
+              <th class="px-3 py-2 font-semibold">產品線</th>
+              <th class="px-3 py-2 font-semibold">建議內控監控項目</th>
+              <th class="px-3 py-2 font-semibold">參考基準均值</th>
+              <th class="px-3 py-2 font-semibold">建議工程預警範圍</th>
+              <th class="px-3 py-2 font-semibold">說明／排除異常批</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr><td class="px-3 py-2 font-medium">5%WSC-CC</td><td class="px-3 py-2">濁度 TB</td><td class="px-3 py-2 tabular-nums">91.83</td><td class="px-3 py-2 tabular-nums">88.0 ~ 96.0</td><td class="px-3 py-2">排除 C28 (75.25)</td></tr>
+            <tr><td class="px-3 py-2 font-medium">5%WSC-CC</td><td class="px-3 py-2">粒徑 d50 / 正庚烷</td><td class="px-3 py-2 tabular-nums">0.41 / 116.6</td><td class="px-3 py-2 tabular-nums">d50 ≤ 0.55 μm；Heptane ≤ 150 ppm</td><td class="px-3 py-2">排除 C28、C36</td></tr>
+            <tr><td class="px-3 py-2 font-medium">8BE05D</td><td class="px-3 py-2">LOD / 濁度 TB</td><td class="px-3 py-2 tabular-nums">29.34% / 79.41</td><td class="px-3 py-2 tabular-nums">LOD 28.0~30.0%；TB ≥ 76.5</td><td class="px-3 py-2">防範 D15 低色價連動</td></tr>
+            <tr><td class="px-3 py-2 font-medium">8BE05D</td><td class="px-3 py-2">黏度 / d90</td><td class="px-3 py-2 tabular-nums">971 cps / 1.08 μm</td><td class="px-3 py-2 tabular-nums">500~1400 cps；d90 ≤ 1.35 μm</td><td class="px-3 py-2">管控 D21 尾端粗粒徑</td></tr>
+            <tr><td class="px-3 py-2 font-medium">8BE05T</td><td class="px-3 py-2">濁度 TB / 水活性 AW</td><td class="px-3 py-2 tabular-nums">78.85 / 0.829</td><td class="px-3 py-2 tabular-nums">TB 76.0~82.0；AW ≤ 0.85</td><td class="px-3 py-2">T19–T22 暫定基準</td></tr>
+            <tr><td class="px-3 py-2 font-medium">10%FT-Red-PF</td><td class="px-3 py-2">黏度 / d90</td><td class="px-3 py-2 tabular-nums">1150 cps / 1.16 μm</td><td class="px-3 py-2 tabular-nums">650~1800 cps；d90 ≤ 1.45 μm</td><td class="px-3 py-2">排除啟動批 P60 (5124)</td></tr>
+            <tr><td class="px-3 py-2 font-medium">10%FT-Red-PF</td><td class="px-3 py-2">水活性 AW / pH</td><td class="px-3 py-2 tabular-nums">0.840 / 2.86</td><td class="px-3 py-2 tabular-nums">確認 0.84 或 0.90；pH 2.6~3.2</td><td class="px-3 py-2">需文件化配方變更</td></tr>
+            <tr><td class="px-3 py-2 font-medium">LYC 10%WSC-PF</td><td class="px-3 py-2">粒徑 d50 / d90</td><td class="px-3 py-2 tabular-nums">0.68 / 3.80</td><td class="px-3 py-2 tabular-nums">d50 ≤ 0.70 μm；d90 ≤ 4.0 μm</td><td class="px-3 py-2">改善連續研磨退化</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>五、線上中控（81 張送樣單）與紀錄防呆稽核</h2>
+      <ul>
+        <li><strong>雙停機研磨準則</strong>：<code>10%FT-Red-PF</code> 在第 4~5 道已達目標粒徑，過度研磨至第 6~8 道使穿透色差惡化至 <code>4.5–5.5</code>；建議制定目標粒徑與色差雙停機標準。</li>
+        <li><strong>量測系統分析（MSA）</strong>：針對 <code>CM-3600A</code> 色差儀執行 Bias 與 Gage R&amp;R 驗證，釐清標準品老化對 ΔE 漂移的影響。</li>
+        <li><strong>表單防呆（Poka-Yoke）</strong>：消除 <code>L/a/b</code> 跨欄手寫誤抄風險、明文訂定重金屬 Skip-lot 跳批抽驗規則，並同步統一 5 大產品 <code>Q4-KQ-05</code> 版別。</li>
+      </ul>
+
+      <h2>六、六標準差 DMAIC 改善路線圖與優先行動矩陣</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs text-center py-2">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)]"><div class="font-bold text-[var(--primary)]">D · Define</div><div class="mt-1 text-[var(--muted-foreground)]">鎖定 8BE05D CI 與 5%WSC-CC LOD</div></div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)]"><div class="font-bold text-[var(--primary)]">M · Measure</div><div class="mt-1 text-[var(--muted-foreground)]">電子檢驗單與 CM-3600A R&amp;R</div></div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)]"><div class="font-bold text-[var(--primary)]">A · Analyze</div><div class="mt-1 text-[var(--muted-foreground)]">釐清 C28、P72 AW 階躍與粒徑粗化</div></div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)]"><div class="font-bold text-[var(--primary)]">I · Improve</div><div class="mt-1 text-[var(--muted-foreground)]">雙停機研磨與乾燥參數統一</div></div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)]"><div class="font-bold text-[var(--primary)]">C · Control</div><div class="mt-1 text-[var(--muted-foreground)]">部署 I-MR 監控與 N≥25 重算</div></div>
+      </div>
+
+      <div class="overflow-x-auto border border-[var(--border)] rounded-lg">
+        <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+          <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+            <tr>
+              <th class="px-3 py-2 font-semibold">優先級</th>
+              <th class="px-3 py-2 font-semibold">目標產品</th>
+              <th class="px-3 py-2 font-semibold">具體改善行動（CAPA）</th>
+              <th class="px-3 py-2 font-semibold">預期量化效益目標</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr><td class="px-3 py-2 font-bold text-[var(--error)]">P0 立即</td><td class="px-3 py-2 font-medium">5%EM-PF (8BE05D)</td><td class="px-3 py-2">查核 D15 低色價／高 LOD 根因，導入固含量核對與原料色價補償計算。</td><td class="px-3 py-2">CI 穩定 ≥ 87.5，長期 <strong>Ppk ≥ 1.50（B 級）</strong></td></tr>
+            <tr><td class="px-3 py-2 font-bold text-[var(--error)]">P0 立即</td><td class="px-3 py-2 font-medium">5%WSC-CC</td><td class="px-3 py-2">統一兩波戰役乾燥條件；排查 C28 單批異常；檢修尾批溶劑回收。</td><td class="px-3 py-2">LOD <strong>Ppk 1.16 → ≥ 1.67（A 級）</strong>；正庚烷 ≤ 150 ppm</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-[var(--warning)]">P1 30天</td><td class="px-3 py-2 font-medium">10%FT-Red-PF</td><td class="px-3 py-2">文件化 P72 起之低 AW (0.84) 配方變更，取得抑菌與離心穩定度最佳窗口。</td><td class="px-3 py-2">消除 Rule 2 偏移；(T)5ppm ΔE ≤ 3.5</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-[var(--warning)]">P1 30天</td><td class="px-3 py-2 font-medium">LYC 10%WSC-PF</td><td class="px-3 py-2">每 3 批進行研磨介質／均質閥點檢與清潔，防止連續生產粒徑粗化。</td><td class="px-3 py-2">維持 d50 ≤ 0.70 μm、d90 ≤ 4.0 μm</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-[var(--primary)]">P2 60–90天</td><td class="px-3 py-2 font-medium">全廠 5 產品線</td><td class="px-3 py-2">導入防呆電子化表單；累積 8BE05T、LYC 批數至 N ≥ 25 鎖定管制界限。</td><td class="px-3 py-2">抄錄錯填率下降 &gt;90%；全廠 SPC 標準化</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 檢視 3：原始 Excel 與全批次資料下載 -->
+    <!-- ================================================================ -->
+    <section id="view-data" class="hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-semibold">原始 Excel 檢驗數據彙整檔案下載（5 份）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">以下檔案與本報告同步存放於 GitHub 儲存庫，點選即可直接下載完整活頁簿（含各產品檢驗報告與線上送樣檢驗單工作表）。</p>
+        <div id="excelCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">全數 59 批次原始檢驗數據瀏覽表</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">切換產品線即可檢視全部欄位原始數據，亦可點選右上角「匯出 59 批原始數據 (.csv)」下載合併檔。</p>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto" id="rawDataTabs"></div>
+        </div>
+        <div class="overflow-x-auto border border-[var(--border)] rounded-lg" id="rawDataTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- 頁尾說明 -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
+      <div>
+        資料來源：立弘生化科技品管處表單 <code class="text-[var(--code-foreground)]">Q4-KQ-05</code> 彙整之 5 份 Excel 活頁簿（59 批次 / 81 張線上送樣檢驗單）。
+      </div>
+      <div>
+        物理非負限制：殘留溶劑、粒徑、黏度、濁度、ΔE、篩網分佈之 LCL 計算值小於 0 時，已依物理意義截斷為 0。
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 1. 全數 59 批次原始檢驗數據（5 大產品線）
+    // =====================================================================
+    const PRODUCTS = [
+      {
+        id: 'wsc5',
+        name: '5%WSC-CC',
+        fullName: 'Altratene 5% WSC/CC 半成品',
+        excelFile: '5%WSC_CC_檢驗數據彙整.xlsx',
+        safePath: './data/01_5WSC_CC.xlsx',
+        safeName: '01_5WSC_CC.xlsx',
+        period: '2025/03、2025/11',
+        formsCount: 17,
+        sampleNote: 'N=16（2025/03 與 2025/11 兩波生產戰役，建議累計至 N≥25）',
+        params: [
+          { key: 'Purity', label: '純度 Purity (%)', unit: '%', specType: 'LSL', specVal: 5.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'LOD', label: '乾燥減重 LOD (%)', unit: '%', specType: 'USL', specVal: 5.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'CI', label: '色價 CI (UV/VIS)', unit: '', specType: 'LSL', specVal: 80.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'TB', label: '濁度 TB', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd50', label: '粒徑 d50 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd90', label: '粒徑 d90 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'DCM', label: '殘留溶劑 DCM (ppm)', unit: 'ppm', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'Heptane', label: '殘留溶劑 正庚烷 Heptane (ppm)', unit: 'ppm', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'Toluene', label: '殘留溶劑 甲苯 Toluene (ppm)', unit: 'ppm', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'MeshLt100', label: '細粉率 <100 mesh (%)', unit: '%', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_Sens5R', label: '色差 ΔE vs Sensient (R) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_Sens20R', label: '色差 ΔE vs Sensient (R) 20ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_Sens5T', label: '色差 ΔE vs Sensient (T) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_012011_5R', label: '色差 ΔE vs 012011 (R) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+        ],
+        rows: [
+          ["7BP05C212503","2025-03-04", 6.36, 3.84, 103.04, 89.193, 0.516, 1.10, 0.76, 138.13, 31.10, 20.40, 0.68, 1.80, 10.14, 0.65],
+          ["7BP05C222503","2025-03-04", 6.24, 4.55, 101.47, 90.392, 0.512, 1.11, 0.74, 122.74, 31.38, 15.20, 0.54, 1.41, 10.28, 0.63],
+          ["7BP05C232503","2025-03-04", 6.30, 4.11, 103.11, 90.992, 0.453, 1.05, 0.80, 110.90, 32.42, 15.42, 0.66, 1.46, 11.14, 0.44],
+          ["7BP05C242503","2025-03-05", 6.15, 4.32, 103.03, 92.251, 0.546, 1.85, 0.72, 138.79, 32.11, 18.18, 0.70, 1.44, 10.95, 0.35],
+          ["7BP05C252503","2025-03-05", 6.31, 3.78, 103.83, 93.236, 0.383, 0.763, 1.10, 107.63, 29.87, 26.50, 0.90, 1.69, 12.00, 0.14],
+          ["7BP05C262503","2025-03-05", 6.25, 3.84, 104.02, 92.450, 0.451, 0.918, 2.94, 118.26, 26.75, 20.00, 0.75, 1.48, 11.81, 0.30],
+          ["7BP05C272511","2025-11-14", 6.21, 3.27, 102.42, 90.568, 0.469, 1.05, 0.73, 104.44, 27.92, 39.80, 0.48, 0.84, 10.86, 0.65],
+          ["7BP05C282511","2025-11-15", 6.29, 3.20, 94.71, 75.248, 0.752, 1.30, 1.92, 137.39, 33.31, 30.65, 1.85, 5.40, 4.22, 2.37],
+          ["7BP05C292511","2025-11-15", 6.28, 3.44, 103.22, 90.203, 0.458, 0.815, 1.89, 118.32, 31.82, 33.50, 0.67, 1.06, 11.23, 0.61],
+          ["7BP05C302511","2025-11-16", 6.28, 3.53, 105.00, 92.988, 0.372, 0.854, 0.57, 111.44, 29.40, 34.65, 0.90, 1.57, 12.25, 0.22],
+          ["7BP05C312511","2025-11-16", 6.34, 3.41, 105.83, 92.101, 0.339, 0.679, 0.57, 105.48, 26.99, 40.30, 1.06, 3.91, 11.27, 0.49],
+          ["7BP05C322511","2025-11-17", 6.34, 3.37, 105.47, 91.615, 0.338, 0.709, 1.36, 93.44, 30.95, 34.67, 1.11, 4.40, 10.91, 0.59],
+          ["7BP05C332511","2025-11-17", 6.27, 3.72, 104.48, 91.903, 0.379, 1.02, 2.15, 80.65, 32.33, 31.84, 1.25, 4.25, 10.78, 0.70],
+          ["7BP05C342511","2025-11-17", 6.25, 3.63, 105.19, 91.980, 0.343, 0.801, 0.61, 86.68, 34.44, 33.17, 1.59, 4.17, 10.59, 0.78],
+          ["7BP05C352511","2025-11-18", 6.27, 3.60, 105.10, 91.832, 0.255, 0.446, 0.63, 127.35, 32.14, 32.51, 1.27, 4.14, 10.89, 0.71],
+          ["7BP05C362511","2025-11-18", 6.14, 3.76, 104.00, 95.668, 0.355, 0.786, 0.61, 164.33, 32.45, 32.84, 1.29, 4.22, 10.23, 0.66],
+        ].map(r => ({
+          lot: r[0], date: r[1],
+          Purity: r[2], LOD: r[3], CI: r[4], TB: r[5], d50: r[6], d90: r[7],
+          DCM: r[8], Heptane: r[9], Toluene: r[10], MeshLt100: r[11],
+          dE_Sens5R: r[12], dE_Sens20R: r[13], dE_Sens5T: r[14], dE_012011_5R: r[15]
+        }))
+      },
+      {
+        id: 'em8be05d',
+        name: '5%EM-PF (8BE05D)',
+        fullName: 'Altratene 5%EM/PF 成品',
+        excelFile: '5%EM-PF_8BE05D_檢驗數據彙整.xlsx',
+        safePath: './data/02_5EM_PF_8BE05D.xlsx',
+        safeName: '02_5EM_PF_8BE05D.xlsx',
+        period: '2026/05–2026/11',
+        formsCount: 12,
+        sampleNote: 'N=12（2026/05–11，建議持續累積至 N≥25 強化基準）',
+        params: [
+          { key: 'Purity', label: '純度 Purity (%)', unit: '%', specType: 'LSL', specVal: 5.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'CI', label: '色價 CI (UV/VIS)', unit: '', specType: 'LSL', specVal: 80.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'LOD', label: '乾燥減重 LOD (%)', unit: '%', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'TB', label: '濁度 TB', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'Viscosity', label: '黏度 Viscosity (cps)', unit: 'cps', specType: null, nonNeg: true, isSpec: false, digits: 0 },
+          { key: 'd50', label: '粒徑 d50 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd90', label: '粒徑 d90 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'AW', label: '水活性 AW', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 4 },
+          { key: 'pH', label: '酸鹼值 pH', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_5R', label: '色差 ΔE vs D26 (R) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_50R', label: '色差 ΔE vs D26 (R) 50ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_5T', label: '色差 ΔE vs D26 (T) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+        ],
+        rows: [
+          ["8BE05D102605","2026-05-15", 5.78, 86.87, 28.22, 80.399, 760, 0.391, 0.972, 0.8391, 5.22, 0.49, 0.52, 2.00],
+          ["8BE05D112606","2026-06-16", 5.80, 85.94, 29.57, 79.996, 537, 0.387, 0.945, 0.8431, 4.91, 0.49, 0.66, 1.52],
+          ["8BE05D122607","2026-07-22", 5.90, 88.87, 29.86, 79.683, 768, 0.391, 0.962, 0.8392, 4.98, 0.58, 1.22, 3.40],
+          ["8BE05D132608","2026-08-20", 5.75, 87.41, 29.53, 80.121, 851, 0.418, 1.13, 0.8330, 4.97, 0.43, 0.56, 2.11],
+          ["8BE05D142608","2026-08-21", 5.83, 88.29, 29.15, 81.412, 1055, 0.406, 1.00, 0.8318, 4.79, 0.63, 0.76, 3.88],
+          ["8BE05D152610","2026-10-05", 5.82, 83.48, 30.34, 73.854, 1201, 0.403, 0.907, 0.8373, 5.07, 0.94, 1.72, 3.51],
+          ["8BE05D162610","2026-10-06", 5.88, 86.04, 29.24, 77.060, 1115, 0.331, 0.682, 0.8322, 5.16, 0.59, 2.43, 1.33],
+          ["8BE05D172611","2026-11-02", 5.76, 86.03, 29.75, 80.113, 1179, 0.415, 1.05, 0.8433, 5.04, 0.51, 0.72, 1.99],
+          ["8BE05D182611","2026-11-03", 5.73, 85.16, 28.74, 78.702, 811, 0.432, 1.11, 0.8460, 4.92, 0.36, 0.46, 0.56],
+          ["8BE05D192611","2026-11-04", 5.77, 85.18, 28.60, 79.140, 814, 0.455, 1.18, 0.8455, 4.94, 0.40, 0.56, 1.30],
+          ["8BE05D202611","2026-11-19", 5.87, 86.92, 29.67, 79.332, 1223, 0.454, 1.12, 0.8344, 4.91, 0.35, 0.43, 2.43],
+          ["8BE05D212611","2026-11-20", 5.83, 89.46, 29.46, 83.154, 1336, 0.495, 1.93, 0.8325, 5.00, 0.50, 2.36, 5.99],
+        ].map(r => ({
+          lot: r[0], date: r[1],
+          Purity: r[2], CI: r[3], LOD: r[4], TB: r[5], Viscosity: r[6],
+          d50: r[7], d90: r[8], AW: r[9], pH: r[10],
+          dE_5R: r[11], dE_50R: r[12], dE_5T: r[13]
+        }))
+      },
+      {
+        id: 'em8be05t',
+        name: '5%EM-BT-PF (8BE05T)',
+        fullName: 'Altratene 5%EM-BT/PF 成品',
+        excelFile: '5%EM-BT-PF_8BE05T_檢驗數據彙整.xlsx',
+        safePath: './data/03_5EM_BT_PF_8BE05T.xlsx',
+        safeName: '03_5EM_BT_PF_8BE05T.xlsx',
+        period: '2026/01–2026/11',
+        formsCount: 5,
+        sampleNote: 'N=5（初期試算基準 Preliminary，請累積至 N≥20–25 後鎖定管制界限）',
+        params: [
+          { key: 'Purity', label: '純度 Purity (%)', unit: '%', specType: 'LSL', specVal: 5.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'CI', label: '色價 CI (UV/VIS)', unit: '', specType: 'LSL', specVal: 80.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'LOD', label: '乾燥減重 LOD (%)', unit: '%', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'TB', label: '濁度 TB', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'Viscosity', label: '黏度 Viscosity (cps)', unit: 'cps', specType: null, nonNeg: true, isSpec: false, digits: 0 },
+          { key: 'd50', label: '粒徑 d50 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd90', label: '粒徑 d90 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'AW', label: '水活性 AW', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 4 },
+          { key: 'pH', label: '酸鹼值 pH', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_T05_5R', label: '色差 ΔE vs T052211 (R) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_T05_50R', label: '色差 ΔE vs T052211 (R) 50ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_T05_5T', label: '色差 ΔE vs T052211 (T) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_108_5T', label: '色差 ΔE vs 1080612 (T) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+        ],
+        rows: [
+          ["8BE05T192601","2026-01-21", 6.05, 89.75, 29.14, 78.179, 1720, 0.495, 1.37, 0.8273, 5.33, 0.60, 1.84, 1.49, 7.14],
+          ["8BE05T202602","2026-02-02", 5.90, 90.21, 29.20, 79.003, 1137, 0.421, 1.10, 0.8434, 5.42, 0.41, 2.06, 1.93, 7.85],
+          ["8BE05T212603","2026-03-23", 6.00, 90.40, 29.24, 79.998, 1046, 0.440, 1.10, 0.8394, 5.06, 0.38, 2.10, 2.37, 8.41],
+          ["8BE05T222606","2026-06-13", 6.18, 90.11, 28.49, 78.231, 749, 0.447, 1.13, 0.8048, 4.95, 0.82, 2.38, 1.32, 7.23],
+          ["8BE05T232611","2026-11-18", 5.94, 90.06, 30.04, 83.848, 1139, 0.480, 1.42, 0.8513, 4.96, 0.24, 0.89, 4.15, 10.51],
+        ].map(r => ({
+          lot: r[0], date: r[1],
+          Purity: r[2], CI: r[3], LOD: r[4], TB: r[5], Viscosity: r[6],
+          d50: r[7], d90: r[8], AW: r[9], pH: r[10],
+          dE_T05_5R: r[11], dE_T05_50R: r[12], dE_T05_5T: r[13], dE_108_5T: r[14]
+        }))
+      },
+      {
+        id: 'ftred10',
+        name: '10%FT-Red-PF',
+        fullName: 'Altratene 10% FT-Red/PF 成品',
+        excelFile: '10%FT-Red-PF_檢驗數據彙整.xlsx',
+        safePath: './data/04_10FT_Red_PF.xlsx',
+        safeName: '04_10FT_Red_PF.xlsx',
+        period: '2025/12–2026/11',
+        formsCount: 36,
+        sampleNote: 'N=19（2025/12–2026/11，已逼近長期穩定基準門檻）',
+        params: [
+          { key: 'Purity', label: '純度 Purity (%)', unit: '%', specType: 'LSL', specVal: 10.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'CI', label: '色價 CI (UV/VIS)', unit: '', specType: 'LSL', specVal: 80.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'LOD', label: '乾燥減重 LOD (%)', unit: '%', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'ASH', label: '灰分 ASH (%)', unit: '%', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'TB', label: '濁度 TB', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'Viscosity', label: '黏度 Viscosity (cps)', unit: 'cps', specType: null, nonNeg: true, isSpec: false, digits: 1 },
+          { key: 'd50', label: '粒徑 d50 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd90', label: '粒徑 d90 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'AW', label: '水活性 AW', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 4 },
+          { key: 'pH', label: '酸鹼值 pH', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_5R', label: '色差 ΔE vs P08 (R) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_10R', label: '色差 ΔE vs P08 (R) 10ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_20R', label: '色差 ΔE vs P08 (R) 20ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_5T', label: '色差 ΔE vs P08 (T) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+        ],
+        rows: [
+          ["8BE10P602512","2025-12-30", 11.55, 96.22, 32.39, 0.070, 52.660, 5124.0, 0.695, 3.610, 0.9058, 2.98, 1.04, 1.10, 1.41, 2.87, "ring:xx / ppt:xxx"],
+          ["8BE10P622601","2026-01-12", 10.89, 104.98, 35.55, 0.090, 58.548, 994.5, 0.431, 0.986, 0.9138, 2.82, 0.76, 0.99, 1.23, 3.44, "ring:x / ppt:x"],
+          ["8BE10P632601","2026-01-14", 11.23, 104.88, 33.50, 0.090, 56.180, 1540.0, 0.445, 0.997, 0.9019, 2.78, 0.76, 1.16, 1.59, 3.51, "ring:x / ppt:x"],
+          ["8BE10P642601","2026-01-16", 11.62, 105.78, 30.58, 0.070, 54.386, 1216.0, 0.445, 1.020, 0.9065, 2.94, 1.03, 1.42, 1.02, 3.64, "ring:x / ppt:x"],
+          ["8BE10P652601","2026-01-18", 11.59, 105.68, 32.84, 0.080, 54.820, 1345.0, 0.444, 1.010, 0.9061, 2.97, 0.96, 1.35, 1.89, 3.71, "ring:x / ppt:x"],
+          ["8BE10P662604","2026-04-10", 11.86, 104.64, 32.50, 0.050, 54.574, 1206.0, 0.456, 1.030, 0.9043, 2.78, 0.83, 1.29, 1.94, 3.06, "ring:xx / ppt:xx"],
+          ["8BE10P672604","2026-04-17", 11.71, 103.62, 32.22, 0.080, 54.434, 1047.0, 0.455, 1.060, 0.9081, 2.94, 0.76, 1.47, 1.69, 2.59, "ring:x / ppt:x"],
+          ["8BE10P682606","2026-06-03", 11.54, 102.60, 33.35, 0.090, 56.519, 987.0, 0.417, 0.954, 0.9082, 2.97, 0.64, 0.95, 1.44, 2.17, "ring:x / ppt:x"],
+          ["8BE10P692606","2026-06-10", 11.81, 104.46, 33.06, 0.098, 55.303, 1250.0, 0.466, 1.130, 0.9068, 2.83, 1.15, 1.47, 2.11, 2.66, "ring:xx / ppt:xx"],
+          ["8BE10P702607","2026-07-07", 11.07, 102.46, 32.38, 0.090, 56.463, 1290.0, 0.442, 0.998, 0.8974, 3.19, 0.49, 0.69, 0.99, 2.46, "ring:x / ppt:x"],
+          ["8BE10P712607","2026-07-10", 11.34, 104.94, 34.23, 0.070, 56.953, 863.0, 0.448, 1.040, 0.8938, 2.99, 0.73, 0.96, 1.15, 3.15, "ring:x / ppt:x"],
+          ["8BE10P722608","2026-08-23", 11.59, 104.00, 29.23, 0.110, 56.073, 1044.0, 0.499, 1.240, 0.8415, 2.92, 1.00, 1.17, 1.84, 3.66, "ring:xx / ppt:xx"],
+          ["8BE10P732608","2026-08-25", 12.05, 106.64, 30.75, 0.073, 54.344, 792.0, 0.473, 1.170, 0.8360, 2.64, 1.18, 1.94, 2.60, 4.00, "ring:xxx / ppt:xxx"],
+          ["8BE10P742610","2026-10-02", 11.73, 106.84, 28.12, 0.090, 56.617, 737.0, 0.529, 1.370, 0.8342, 2.74, 1.13, 2.13, 2.26, 3.82, "ring:XXX / ppt:XX"],
+          ["8BE10P752610","2026-10-07", 11.92, 110.08, 30.41, 0.095, 55.510, 827.0, 0.497, 1.260, 0.8375, 2.92, 1.45, 1.91, 2.23, 4.77, "ring:x / ppt:xx"],
+          ["8BE10P762610","2026-10-15", 11.81, 106.10, 30.35, 0.090, 52.588, 1260.0, 0.494, 1.260, 0.8460, 2.86, 1.13, 1.58, 2.39, 4.21, "ring:x / ppt:x"],
+          ["8BE10P772611","2026-11-09", 11.62, 106.20, 32.55, 0.098, 55.629, 1278.0, 0.516, 1.350, 0.8480, 2.67, 1.09, 1.95, 2.45, 3.52, "ring:xx / ppt:xxx"],
+          ["8BE10P782611","2026-11-14", 11.71, 109.22, 31.49, 0.100, 56.737, 1765.0, 0.452, 1.320, 0.8273, 2.80, 1.16, 1.70, 2.19, 4.71, "ring:X / ppt:XX"],
+          ["8BE10P792611","2026-11-19", 11.94, 105.98, 31.37, 0.104, 54.784, 1347.0, 0.468, 1.210, 0.8466, 2.80, 1.21, 1.98, 2.49, 3.60, "ring:x / ppt:xx"],
+        ].map(r => ({
+          lot: r[0], date: r[1],
+          Purity: r[2], CI: r[3], LOD: r[4], ASH: r[5], TB: r[6], Viscosity: r[7],
+          d50: r[8], d90: r[9], AW: r[10], pH: r[11],
+          dE_5R: r[12], dE_10R: r[13], dE_20R: r[14], dE_5T: r[15], note: r[16]
+        }))
+      },
+      {
+        id: 'lyc10',
+        name: 'LYC 10%WSC-PF',
+        fullName: 'Lycotene 10% WSC/PF 半成品',
+        excelFile: 'LYC_10%WSC-PF_檢驗數據彙整.xlsx',
+        safePath: './data/05_LYC_10WSC_PF.xlsx',
+        safeName: '05_LYC_10WSC_PF.xlsx',
+        period: '2026/01（3 日連續）',
+        formsCount: 11,
+        sampleNote: 'N=7（2026/01 連續 3 天戰役，屬初期試算基準 Preliminary）',
+        params: [
+          { key: 'Purity', label: '純度 Purity (%)', unit: '%', specType: 'LSL', specVal: 9.5, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'LOD', label: '乾燥減重 LOD (%)', unit: '%', specType: 'USL', specVal: 5.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'CI', label: '色價 CI (UV/VIS)', unit: '', specType: 'LSL', specVal: 70.0, nonNeg: true, isSpec: true, digits: 2 },
+          { key: 'TB', label: '濁度 TB', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd50', label: '粒徑 d50 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 3 },
+          { key: 'd90', label: '粒徑 d90 (μm)', unit: 'μm', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'MeshLt100', label: '細粉率 <100 mesh (%)', unit: '%', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_5R', label: '色差 ΔE vs 072106 (R) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_20R', label: '色差 ΔE vs 072106 (R) 20ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+          { key: 'dE_5T', label: '色差 ΔE vs 072106 (T) 5ppm', unit: '', specType: null, nonNeg: true, isSpec: false, digits: 2 },
+        ],
+        rows: [
+          ["7LP10P292601","2026-01-11", 11.19, 3.87, 102.82, 73.491, 0.517, 2.95, 19.90, 0.49, 0.96, 0.45],
+          ["7LP10P302601","2026-01-12", 11.36, 3.92, 107.36, 73.624, 0.550, 2.12, 17.82, 0.77, 0.94, 1.69],
+          ["7LP10P312601","2026-01-12", 11.56, 3.77, 108.02, 72.588, 0.513, 2.26, 19.29, 0.78, 1.14, 1.72],
+          ["7LP10P322601","2026-01-12", 11.96, 4.02, 112.14, 73.459, 0.719, 4.51, 14.57, 0.88, 1.13, 1.54],
+          ["7LP10P332601","2026-01-13", 11.87, 3.86, 103.10, 71.332, 0.750, 6.15, 20.90, 0.78, 1.47, 0.87],
+          ["7LP10P342601","2026-01-13", 11.87, 4.24, 104.76, 71.945, 0.883, 5.65, 16.00, 0.87, 1.41, 0.64],
+          ["7LP10P352601","2026-01-13", 11.87, 4.18, 120.64, 73.193, 0.830, 2.95, 11.50, 0.99, 1.39, 1.66],
+        ].map(r => ({
+          lot: r[0], date: r[1],
+          Purity: r[2], LOD: r[3], CI: r[4], TB: r[5], d50: r[6], d90: r[7],
+          MeshLt100: r[8], dE_5R: r[9], dE_20R: r[10], dE_5T: r[11]
+        }))
+      }
+    ];
+
+    // =====================================================================
+    // 2. 統計運算函式（標準常態 CDF、I-MR、Nelson Rules 1–4、Six Sigma）
+    // =====================================================================
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(z) {
+      return 0.5 * (1 + erf(z / Math.SQRT2));
+    }
+
+    function normalPDF(x, mu, sigma) {
+      if (sigma <= 0) return 0;
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+
+    function getGrade(ppk) {
+      if (ppk === null || isNaN(ppk)) return { code: '—', text: '監控項', tone: 'muted' };
+      if (ppk >= 2.00) return { code: 'A+', text: '世界級', tone: 'success' };
+      if (ppk >= 1.67) return { code: 'A', text: '優異', tone: 'success' };
+      if (ppk >= 1.33) return { code: 'B', text: '充足', tone: 'primary' };
+      if (ppk >= 1.00) return { code: 'C', text: '邊緣', tone: 'warning' };
+      return { code: 'D', text: '不足', tone: 'error' };
+    }
+
+    function computeIMR(rows, param, excludeRule1 = false) {
+      const d2 = 1.128;
+      const D4 = 3.267;
+      const rawVals = rows.map(r => Number(r[param.key]));
+
+      function calcLimits(vals) {
+        const n = vals.length;
+        const mean = vals.reduce((a, b) => a + b, 0) / n;
+        const mrs = [];
+        for (let i = 1; i < n; i++) mrs.push(Math.abs(vals[i] - vals[i - 1]));
+        const mrBar = mrs.length ? mrs.reduce((a, b) => a + b, 0) / mrs.length : 0;
+        const sigmaW = mrBar / d2;
+        const s = n > 1 ? Math.sqrt(vals.reduce((acc, v) => acc + (v - mean) ** 2, 0) / (n - 1)) : 0;
+        const uclRaw = mean + 3 * sigmaW;
+        const lclRaw = mean - 3 * sigmaW;
+        const lcl = (param.nonNeg && lclRaw < 0) ? 0 : lclRaw;
+        const clamped = Boolean(param.nonNeg && lclRaw < 0);
+        const uclMR = D4 * mrBar;
+        return { n, mean, mrBar, sigmaW, s, ucl: uclRaw, lcl, lclRaw, clamped, uclMR, mrs };
+      }
+
+      let base = calcLimits(rawVals);
+      let excludedIndices = new Set();
+
+      if (excludeRule1 && rawVals.length >= 4) {
+        rawVals.forEach((v, i) => {
+          if (v > base.ucl || v < base.lclRaw) excludedIndices.add(i);
+        });
+        if (excludedIndices.size > 0 && rawVals.length - excludedIndices.size >= 3) {
+          const kept = rawVals.filter((_, i) => !excludedIndices.has(i));
+          base = calcLimits(kept);
+        }
+      }
+
+      const mrsAll = rawVals.map((v, i) => i === 0 ? null : Math.abs(v - rawVals[i - 1]));
+      const zScores = rawVals.map(v => base.sigmaW > 0 ? (v - base.mean) / base.sigmaW : 0);
+
+      const flags = rows.map(() => []);
+      const shiftLen = rows.length >= 12 ? 8 : 6;
+      const trendLen = rows.length >= 12 ? 6 : 4;
+
+      rawVals.forEach((v, i) => {
+        if (v > base.ucl) flags[i].push({ rule: 1, sev: 'error', desc: `超出 UCL (${base.ucl.toFixed(param.digits + 1)})` });
+        if (v < base.lcl) flags[i].push({ rule: 1, sev: 'error', desc: `低於 LCL (${base.lcl.toFixed(param.digits + 1)})` });
+        if (i > 0 && mrsAll[i] > base.uclMR && base.uclMR > 0) {
+          flags[i].push({ rule: 1, sev: 'error', desc: `MR 超出上限 (${base.uclMR.toFixed(param.digits + 1)})` });
+        }
+      });
+
+      if (rows.length >= shiftLen) {
+        let side = 0, runCount = 0;
+        for (let i = 0; i < rawVals.length; i++) {
+          const cur = rawVals[i] > base.mean ? 1 : (rawVals[i] < base.mean ? -1 : 0);
+          if (cur !== 0 && cur === side) runCount++;
+          else { side = cur; runCount = cur === 0 ? 0 : 1; }
+          if (runCount >= shiftLen) {
+            flags[i].push({ rule: 2, sev: 'warning', desc: `連續 ${runCount} 點${side > 0 ? '高於均值' : '低於均值'}（製程偏移）` });
+          }
+        }
+      }
+
+      if (rows.length >= trendLen) {
+        let dir = 0, runCount = 1;
+        for (let i = 1; i < rawVals.length; i++) {
+          const cur = rawVals[i] > rawVals[i - 1] ? 1 : (rawVals[i] < rawVals[i - 1] ? -1 : 0);
+          if (cur !== 0 && cur === dir) runCount++;
+          else { dir = cur; runCount = cur === 0 ? 1 : 2; }
+          if (runCount >= trendLen) {
+            flags[i].push({ rule: 3, sev: 'warning', desc: `連續 ${runCount} 點單調${dir > 0 ? '上升' : '下降'}（漂移趨勢）` });
+          }
+        }
+      }
+
+      if (base.sigmaW > 0 && rawVals.length >= 3) {
+        for (let i = 2; i < rawVals.length; i++) {
+          const win = [zScores[i - 2], zScores[i - 1], zScores[i]];
+          if (win.filter(z => z > 2).length >= 2 && zScores[i] > 2) flags[i].push({ rule: 4, sev: 'warning', desc: '3 點中 2 點高於 +2σ 警戒帶' });
+          if (win.filter(z => z < -2).length >= 2 && zScores[i] < -2) flags[i].push({ rule: 4, sev: 'warning', desc: '3 點中 2 點低於 -2σ 警戒帶' });
+        }
+      }
+
+      let cpk = null, ppk = null, zW = null, zO = null, z6s = null, dpmo = null, yieldPct = null;
+      if (param.specType && param.specVal !== undefined) {
+        const sign = param.specType === 'LSL' ? 1 : -1;
+        const margin = sign * (base.mean - param.specVal);
+        cpk = base.sigmaW > 0 ? margin / (3 * base.sigmaW) : null;
+        ppk = base.s > 0 ? margin / (3 * base.s) : null;
+        zW = cpk !== null ? 3 * cpk : null;
+        zO = ppk !== null ? 3 * ppk : null;
+        z6s = zO !== null ? zO + 1.5 : null;
+        if (zO !== null) {
+          const pFail = Math.max(0, 1 - normalCDF(zO));
+          dpmo = pFail * 1e6;
+          yieldPct = (1 - pFail) * 100;
+        }
+      }
+
+      const cv = base.mean !== 0 ? (base.s / Math.abs(base.mean)) * 100 : 0;
+      const rule1Count = flags.filter(f => f.some(x => x.rule === 1)).length;
+      const warnCount = flags.filter(f => f.length > 0 && !f.some(x => x.rule === 1)).length;
+      return { ...base, rawVals, mrsAll, zScores, flags, excludedIndices, cpk, ppk, zW, zO, z6s, dpmo, yieldPct, cv, rule1Count, warnCount, grade: getGrade(ppk) };
+    }
+
+    // =====================================================================
+    // 3. 介面狀態管理與輔助函式
+    // =====================================================================
+    let state = {
+      activeView: 'dashboard',
+      productId: 'em8be05d',
+      paramKey: 'CI',
+      excludeOoc: false,
+      selectedLotIdx: 5,
+      matrixFilter: 'ALL',
+      rawProductId: 'wsc5'
+    };
+
+    const getCurrentProduct = () => PRODUCTS.find(p => p.id === state.productId);
+    const getCurrentParam = () => {
+      const p = getCurrentProduct();
+      return p.params.find(x => x.key === state.paramKey) || p.params[0];
+    };
+    const fmt = (val, d = 2) => (val === null || val === undefined || isNaN(val)) ? '—' : Number(val).toFixed(d);
+    const fmtDpmo = val => {
+      if (val === null || isNaN(val)) return '—';
+      if (val < 0.001) return '<0.001';
+      if (val < 1) return val.toFixed(3);
+      return Math.round(val).toLocaleString('en-US');
+    };
+    const toneStyle = tone => {
+      const map = {
+        success: 'var(--success)',
+        primary: 'var(--primary)',
+        warning: 'var(--warning)',
+        error: 'var(--error)',
+        muted: 'var(--muted-foreground)'
+      };
+      const c = map[tone] || map.muted;
+      return `color: ${c}; background: color-mix(in srgb, ${c} 14%, transparent); border: 1px solid color-mix(in srgb, ${c} 35%, transparent);`;
+    };
+
+    // =====================================================================
+    // 4. 渲染儀表板
+    // =====================================================================
+    function renderTopKPIsAndMatrix() {
+      const totalLots = PRODUCTS.reduce((s, p) => s + p.rows.length, 0);
+      const totalForms = PRODUCTS.reduce((s, p) => s + p.formsCount, 0);
+
+      const specItems = [];
+      PRODUCTS.forEach(p => {
+        p.params.filter(x => x.isSpec).forEach(param => {
+          specItems.push({ product: p, param, stat: computeIMR(p.rows, param, false) });
+        });
+      });
+
+      const passCount = specItems.filter(it => it.stat.ppk >= 1.33).length;
+      const oocLotSet = new Set();
+      specItems.forEach(it => it.stat.flags.forEach((f, idx) => { if (f.length > 0) oocLotSet.add(`${it.product.id}:${idx}`); }));
+
+      document.getElementById('kpiTotalLots').textContent = `${totalLots} 批 / ${totalForms} 張`;
+      document.getElementById('kpiSpecCount').textContent = `${specItems.length} 項`;
+      document.getElementById('kpiPassRate').textContent = `${passCount} / ${specItems.length} (${((passCount / specItems.length) * 100).toFixed(1)}%)`;
+      document.getElementById('kpiPassSub').textContent = `未達標 ${specItems.length - passCount} 項（優先關注 C 級）`;
+      document.getElementById('kpiOocLots').textContent = `${oocLotSet.size} 批`;
+
+      const filtered = specItems.filter(it => {
+        if (state.matrixFilter === 'WARN') return it.stat.ppk < 1.67;
+        if (state.matrixFilter === 'C_BELOW') return it.stat.ppk < 1.33;
+        if (state.matrixFilter === 'OOC') return it.stat.rule1Count > 0 || it.stat.warnCount > 0;
+        return true;
+      });
+
+      const tbody = document.getElementById('matrixBody');
+      tbody.innerHTML = filtered.map(it => {
+        const { product, param, stat } = it;
+        const isActive = product.id === state.productId && param.key === state.paramKey;
+        const isSmall = product.rows.length < 10;
+        const specText = param.specType === 'LSL' ? `≥ ${param.specVal}${param.unit}` : `≤ ${param.specVal}${param.unit}`;
+        let spcBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-medium" style="${toneStyle('success')}">穩定受控</span>`;
+        if (stat.rule1Count > 0) spcBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-medium" style="${toneStyle('error')}">Rule 1 (${stat.rule1Count})</span>`;
+        else if (stat.warnCount > 0) spcBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-medium" style="${toneStyle('warning')}">預警 (${stat.warnCount})</span>`;
+        return `
+          <tr data-pid="${product.id}" data-pkey="${param.key}" class="cursor-pointer table-row-hover ${isActive ? 'active-row' : ''}">
+            <td class="px-3 py-2.5 font-medium whitespace-nowrap">${product.name} <span class="text-[var(--muted-foreground)] font-normal">(${product.rows.length}${isSmall ? ' 試算' : ''})</span></td>
+            <td class="px-3 py-2.5">${param.label}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">${specText}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums">${fmt(stat.mean, param.digits + 1)}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums">${fmt(stat.sigmaW, param.digits + 1)}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums">${fmt(stat.s, param.digits + 1)}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums font-medium">${fmt(stat.cpk, 2)}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums font-bold">${fmt(stat.ppk, 2)}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums">${fmt(stat.zO, 2)}σ</td>
+            <td class="px-3 py-2.5 text-right tabular-nums text-[var(--muted-foreground)]">${fmt(stat.z6s, 2)}σ</td>
+            <td class="px-3 py-2.5 text-right tabular-nums">${fmtDpmo(stat.dpmo)}</td>
+            <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="${toneStyle(stat.grade.tone)}">${stat.grade.code} ${stat.grade.text}</span></td>
+            <td class="px-3 py-2.5 text-center whitespace-nowrap">${spcBadge}</td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="13" class="px-3 py-6 text-center text-[var(--muted-foreground)]">無符合篩選條件的指標</td></tr>`;
+
+      tbody.querySelectorAll('tr[data-pid]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          state.productId = tr.dataset.pid;
+          state.paramKey = tr.dataset.pkey;
+          state.selectedLotIdx = 0;
+          renderDashboard();
+        });
+      });
+    }
+
+    function renderControls() {
+      const tabs = document.getElementById('productTabs');
+      tabs.innerHTML = PRODUCTS.map(p => {
+        const active = p.id === state.productId;
+        return `
+          <button type="button" data-pid="${p.id}"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer border ${
+              active ? 'top-tab-active' : 'top-tab-idle'
+            }">
+            ${p.name} <span class="opacity-80">(${p.rows.length})</span>
+          </button>
+        `;
+      }).join('');
+      tabs.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.productId = btn.dataset.pid;
+          const p = getCurrentProduct();
+          if (!p.params.some(x => x.key === state.paramKey)) state.paramKey = p.params[0].key;
+          state.selectedLotIdx = 0;
+          renderDashboard();
+        });
+      });
+
+      const prod = getCurrentProduct();
+      document.getElementById('paramSelect').innerHTML = prod.params.map(x => `
+        <option value="${x.key}" ${x.key === state.paramKey ? 'selected' : ''}>
+          ${x.isSpec ? '[規格] ' : '[監控] '}${x.label}
+        </option>
+      `).join('');
+    }
+
+    const shortLotLabel = lot => (lot.length >= 10 ? lot.slice(4, 9) : lot);
+
+    function renderSelectedView() {
+      const prod = getCurrentProduct();
+      const param = getCurrentParam();
+      const stat = computeIMR(prod.rows, param, state.excludeOoc);
+      const d = param.digits;
+
+      const cards = [
+        { k: '樣本數 / CV%', v: `${prod.rows.length} / ${stat.cv.toFixed(1)}%`, sub: prod.rows.length < 10 ? '初期試算 (N<10)' : (prod.rows.length < 20 ? '滾動基準' : '穩定基準') },
+        { k: '平均數 X̄', v: `${fmt(stat.mean, d + 1)} ${param.unit}`, sub: `MR̄ = ${fmt(stat.mrBar, d + 1)}` },
+        { k: '組內 σ̂ / 整體 s', v: `${fmt(stat.sigmaW, d + 1)} / ${fmt(stat.s, d + 1)}`, sub: 'd₂ = 1.128' },
+        { k: 'UCL / LCL', v: `${fmt(stat.ucl, d + 1)} / ${fmt(stat.lcl, d + 1)}`, sub: stat.clamped ? 'LCL 物理截斷為 0' : '±3σ_within' },
+        { k: '短期 Cpk / 長期 Ppk', v: param.isSpec ? `${fmt(stat.cpk, 2)} / ${fmt(stat.ppk, 2)}` : '無正式規格', sub: param.isSpec ? `Cp/Pp: N/A (單邊)` : '廠內監控項目' },
+        { k: '實質 Z_LT / 等級', v: param.isSpec ? `${fmt(stat.zO, 2)}σ (${stat.grade.code})` : (stat.rule1Count > 0 ? `失控 ${stat.rule1Count}` : '監控中'), sub: param.isSpec ? `DPMO ≈ ${fmtDpmo(stat.dpmo)}` : `預警 ${stat.warnCount} 點` },
+      ];
+      document.getElementById('selectedStatsBar').innerHTML = cards.map(c => `
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 space-y-0.5">
+          <div class="text-xs text-[var(--muted-foreground)]">${c.k}</div>
+          <div class="text-sm font-bold tabular-nums">${c.v}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${c.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('iChartTitle').textContent = `I 個別值管制圖 — ${prod.name} · ${param.label}${state.excludeOoc && stat.excludedIndices.size ? `（已剔除 ${stat.excludedIndices.size} 筆超限點重算界限）` : ''}`;
+      document.getElementById('mrChartTitle').textContent = `MR 移動全距管制圖 — ${prod.name} · ${param.label}`;
+      document.getElementById('mrLimitText').textContent = `UCL_MR = ${fmt(stat.uclMR, d + 1)} | CL_MR = ${fmt(stat.mrBar, d + 1)} | LCL_MR = 0`;
+
+      drawIChart(prod, param, stat);
+      drawMRChart(prod, param, stat);
+      drawDistChart(prod, param, stat);
+      renderLotDetail(prod, param, stat);
+      renderOocAndTable(prod, param, stat);
+    }
+
+    function drawIChart(prod, param, stat) {
+      const container = document.getElementById('iChartContainer');
+      const W = 760, H = 260, pad = { l: 58, r: 94, t: 22, b: 36 };
+      const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      const vals = stat.rawVals;
+      const allY = [...vals, stat.ucl, stat.lcl, stat.mean];
+      if (param.isSpec) allY.push(param.specVal);
+      let yMin = Math.min(...allY), yMax = Math.max(...allY);
+      const span = (yMax - yMin) || 1;
+      yMin -= span * 0.1; yMax += span * 0.1;
+      const xPos = i => pad.l + (vals.length === 1 ? plotW / 2 : (i / (vals.length - 1)) * plotW);
+      const yPos = v => pad.t + ((yMax - v) / (yMax - yMin)) * plotH;
+
+      const yUCL = yPos(stat.ucl), yCL = yPos(stat.mean), yLCL = yPos(stat.lcl);
+      const y2Up = yPos(stat.mean + 2 * stat.sigmaW);
+      const y2Dn = yPos(Math.max(param.nonNeg ? 0 : -Infinity, stat.mean - 2 * stat.sigmaW));
+      const pathData = vals.map((v, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+
+      const gridLines = Array.from({ length: 5 }, (_, k) => {
+        const v = yMin + (k / 4) * (yMax - yMin), y = yPos(v);
+        return `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-opacity="0.7" />
+                <text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" class="tabular-nums">${v.toFixed(param.digits)}</text>`;
+      }).join('');
+
+      const specLine = param.isSpec ? `
+        <line x1="${pad.l}" y1="${yPos(param.specVal)}" x2="${W - pad.r}" y2="${yPos(param.specVal)}" stroke="var(--error)" stroke-width="1.75" stroke-dasharray="6,4" />
+        <text x="${W - pad.r + 6}" y="${yPos(param.specVal) + 4}" fill="var(--error)" font-weight="600">${param.specType} ${param.specVal}</text>` : '';
+
+      const step = vals.length > 14 ? 2 : 1;
+      const xLabels = prod.rows.map((r, i) => (i % step !== 0 && i !== vals.length - 1) ? '' : `<text x="${xPos(i)}" y="${H - 12}" text-anchor="middle" fill="var(--muted-foreground)">${shortLotLabel(r.lot)}</text>`).join('');
+
+      const dots = vals.map((v, i) => {
+        const f = stat.flags[i], hasR1 = f.some(x => x.rule === 1), hasWarn = f.length > 0 && !hasR1;
+        const fill = hasR1 ? 'var(--error)' : (hasWarn ? 'var(--warning)' : 'var(--chart-1)');
+        const sel = i === state.selectedLotIdx;
+        return `<g class="cursor-pointer" data-idx="${i}">
+          ${sel ? `<circle cx="${xPos(i)}" cy="${yPos(v)}" r="10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-opacity="0.75"/>` : ''}
+          <circle cx="${xPos(i)}" cy="${yPos(v)}" r="${sel ? 6.5 : (hasR1 || hasWarn ? 5.2 : 4)}" fill="${fill}" stroke="var(--card)" stroke-width="1.5" />
+          <title>${prod.rows[i].lot} (${prod.rows[i].date})\n數值: ${v} ${param.unit}\nZ_within: ${stat.zScores[i].toFixed(2)}${f.length ? '\n' + f.map(x => 'Rule ' + x.rule + ': ' + x.desc).join('\n') : ''}</title>
+        </g>`;
+      }).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[540px]" role="img" aria-label="I 個別值管制圖">
+        ${gridLines}
+        <rect x="${pad.l}" y="${Math.max(pad.t, y2Up)}" width="${plotW}" height="${Math.max(0, Math.min(pad.t + plotH, y2Dn) - Math.max(pad.t, y2Up))}" fill="var(--primary)" fill-opacity="0.06" />
+        <line x1="${pad.l}" y1="${yUCL}" x2="${W - pad.r}" y2="${yUCL}" stroke="var(--chart-4)" stroke-width="1.4" stroke-dasharray="5,4" />
+        <text x="${W - pad.r + 6}" y="${Math.max(pad.t + 10, yUCL + 4)}" fill="var(--chart-4)">UCL ${stat.ucl.toFixed(param.digits + 1)}</text>
+        <line x1="${pad.l}" y1="${yCL}" x2="${W - pad.r}" y2="${yCL}" stroke="var(--success)" stroke-width="1.5" />
+        <text x="${W - pad.r + 6}" y="${yCL + 4}" fill="var(--success)">CL ${stat.mean.toFixed(param.digits + 1)}</text>
+        <line x1="${pad.l}" y1="${yLCL}" x2="${W - pad.r}" y2="${yLCL}" stroke="var(--chart-4)" stroke-width="1.4" stroke-dasharray="5,4" />
+        <text x="${W - pad.r + 6}" y="${Math.min(pad.t + plotH, yLCL + 4)}" fill="var(--chart-4)">LCL ${stat.lcl.toFixed(param.digits + 1)}</text>
+        ${specLine}
+        <path d="${pathData}" fill="none" stroke="var(--chart-1)" stroke-width="2" />
+        ${dots}${xLabels}
+      </svg>`;
+      container.querySelectorAll('g[data-idx]').forEach(g => g.addEventListener('click', () => { state.selectedLotIdx = Number(g.dataset.idx); renderSelectedView(); }));
+    }
+
+    function drawMRChart(prod, param, stat) {
+      const container = document.getElementById('mrChartContainer');
+      const W = 760, H = 185, pad = { l: 58, r: 94, t: 18, b: 34 };
+      const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      const mrs = stat.mrsAll;
+      const maxVal = Math.max(stat.uclMR, ...mrs.filter(x => x !== null), 0.001) * 1.12;
+      const xPos = i => pad.l + (mrs.length === 1 ? plotW / 2 : (i / (mrs.length - 1)) * plotW);
+      const yPos = v => pad.t + ((maxVal - v) / maxVal) * plotH;
+      const pts = [];
+      for (let i = 1; i < mrs.length; i++) pts.push({ i, v: mrs[i] });
+      const pathData = pts.map((pt, k) => `${k === 0 ? 'M' : 'L'}${xPos(pt.i).toFixed(1)},${yPos(pt.v).toFixed(1)}`).join(' ');
+      const step = mrs.length > 14 ? 2 : 1;
+      const xLabels = prod.rows.map((r, i) => (i === 0 || (i % step !== 0 && i !== mrs.length - 1)) ? '' : `<text x="${xPos(i)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)">${shortLotLabel(r.lot)}</text>`).join('');
+      const dots = pts.map(pt => {
+        const ooc = pt.v > stat.uclMR, sel = pt.i === state.selectedLotIdx;
+        return `<g class="cursor-pointer" data-idx="${pt.i}">
+          ${sel ? `<circle cx="${xPos(pt.i)}" cy="${yPos(pt.v)}" r="9" fill="none" stroke="var(--primary)" stroke-width="2" stroke-opacity="0.75"/>` : ''}
+          <circle cx="${xPos(pt.i)}" cy="${yPos(pt.v)}" r="${ooc ? 5 : 3.8}" fill="${ooc ? 'var(--error)' : 'var(--chart-2)'}" stroke="var(--card)" stroke-width="1.3" />
+          <title>${prod.rows[pt.i].lot} MR = ${pt.v.toFixed(param.digits + 1)} ${param.unit}${ooc ? '（超出 UCL_MR）' : ''}</title>
+        </g>`;
+      }).join('');
+      const gridLines = Array.from({ length: 3 }, (_, k) => {
+        const v = (k / 2) * maxVal;
+        return `<line x1="${pad.l}" y1="${yPos(v)}" x2="${W - pad.r}" y2="${yPos(v)}" stroke="var(--border)" stroke-opacity="0.7" />
+                <text x="${pad.l - 8}" y="${yPos(v) + 4}" text-anchor="end" fill="var(--muted-foreground)" class="tabular-nums">${v.toFixed(param.digits)}</text>`;
+      }).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[540px]" role="img" aria-label="MR 移動全距管制圖">
+        ${gridLines}
+        <line x1="${pad.l}" y1="${yPos(stat.uclMR)}" x2="${W - pad.r}" y2="${yPos(stat.uclMR)}" stroke="var(--error)" stroke-width="1.4" stroke-dasharray="5,4" />
+        <text x="${W - pad.r + 6}" y="${yPos(stat.uclMR) + 4}" fill="var(--error)">UCL ${stat.uclMR.toFixed(param.digits + 1)}</text>
+        <line x1="${pad.l}" y1="${yPos(stat.mrBar)}" x2="${W - pad.r}" y2="${yPos(stat.mrBar)}" stroke="var(--success)" stroke-width="1.4" />
+        <text x="${W - pad.r + 6}" y="${yPos(stat.mrBar) + 4}" fill="var(--success)">MR̄ ${stat.mrBar.toFixed(param.digits + 1)}</text>
+        <path d="${pathData}" fill="none" stroke="var(--chart-2)" stroke-width="1.8" />
+        ${dots}${xLabels}
+      </svg>`;
+      container.querySelectorAll('g[data-idx]').forEach(g => g.addEventListener('click', () => { state.selectedLotIdx = Number(g.dataset.idx); renderSelectedView(); }));
+    }
+
+    function drawDistChart(prod, param, stat) {
+      const container = document.getElementById('distChartContainer');
+      const W = 380, H = 200, pad = { l: 24, r: 24, t: 22, b: 32 };
+      const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      const sigmaDraw = Math.max(stat.s, stat.sigmaW, 1e-6);
+      let xMin = Math.min(stat.mean - 4 * sigmaDraw, ...stat.rawVals);
+      let xMax = Math.max(stat.mean + 4 * sigmaDraw, ...stat.rawVals);
+      if (param.isSpec) { xMin = Math.min(xMin, param.specVal - 0.5 * sigmaDraw); xMax = Math.max(xMax, param.specVal + 0.5 * sigmaDraw); }
+      if (param.nonNeg && xMin < 0) xMin = 0;
+      const xPos = v => pad.l + ((v - xMin) / (xMax - xMin)) * plotW;
+
+      const pdfO = [], pdfW = [];
+      let peak = 0;
+      for (let k = 0; k <= 80; k++) {
+        const xv = xMin + (k / 80) * (xMax - xMin);
+        const po = normalPDF(xv, stat.mean, stat.s || 1e-6);
+        const pw = normalPDF(xv, stat.mean, stat.sigmaW || 1e-6);
+        pdfO.push([xv, po]); pdfW.push([xv, pw]); peak = Math.max(peak, po, pw);
+      }
+      const yPos = p => pad.t + plotH - (p / (peak || 1)) * plotH * 0.92;
+      const pathO = pdfO.map((pt, i) => `${i === 0 ? 'M' : 'L'}${xPos(pt[0]).toFixed(1)},${yPos(pt[1]).toFixed(1)}`).join(' ');
+      const areaO = `${pathO} L${xPos(xMax).toFixed(1)},${pad.t + plotH} L${xPos(xMin).toFixed(1)},${pad.t + plotH} Z`;
+      const pathW = pdfW.map((pt, i) => `${i === 0 ? 'M' : 'L'}${xPos(pt[0]).toFixed(1)},${yPos(pt[1]).toFixed(1)}`).join(' ');
+      const ticks = [xMin, stat.mean, xMax].map((tv, i) => `<text x="${xPos(tv)}" y="${H - 10}" text-anchor="${i === 0 ? 'start' : (i === 2 ? 'end' : 'middle')}" fill="var(--muted-foreground)" class="tabular-nums">${tv.toFixed(param.digits)}</text>`).join('');
+      const specSvg = param.isSpec ? `<line x1="${xPos(param.specVal)}" y1="${pad.t}" x2="${xPos(param.specVal)}" y2="${pad.t + plotH}" stroke="var(--error)" stroke-width="2" stroke-dasharray="5,3" /><text x="${xPos(param.specVal)}" y="${pad.t - 6}" text-anchor="middle" fill="var(--error)" font-weight="600">${param.specType} ${param.specVal}</text>` : '';
+      const dots = stat.rawVals.map((v, i) => `<circle cx="${xPos(v)}" cy="${pad.t + plotH - 4}" r="3.2" fill="${stat.flags[i].some(x => x.rule === 1) ? 'var(--error)' : 'var(--chart-1)'}" fill-opacity="0.85" />`).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="製程常態分佈圖">
+        <line x1="${pad.l}" y1="${pad.t + plotH}" x2="${W - pad.r}" y2="${pad.t + plotH}" stroke="var(--border)" stroke-width="1.2" />
+        <path d="${areaO}" fill="var(--chart-1)" fill-opacity="0.14" />
+        <path d="${pathO}" fill="none" stroke="var(--chart-1)" stroke-width="1.8" />
+        <path d="${pathW}" fill="none" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="4,3" />
+        <line x1="${xPos(stat.mean)}" y1="${pad.t}" x2="${xPos(stat.mean)}" y2="${pad.t + plotH}" stroke="var(--success)" stroke-width="1.2" />
+        ${specSvg}${dots}${ticks}
+      </svg>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--muted-foreground)] mt-1">
+        <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5" style="background: var(--chart-1)"></span>長期整體 (s)</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-b border-dashed" style="border-color: var(--chart-3)"></span>短期組內 (σ̂)</span>
+      </div>`;
+
+      const noteEl = document.getElementById('engLimitNote');
+      if (param.isSpec) {
+        noteEl.innerHTML = `<span class="font-semibold text-[var(--foreground)]">規格判讀：</span>現行單邊規格 <strong>${param.specType} ${param.specVal}${param.unit}</strong>，長期良率估計 <strong>${stat.yieldPct.toFixed(4)}%</strong>（DPMO ≈ ${fmtDpmo(stat.dpmo)}）。${stat.cpk > stat.ppk * 1.25 ? '<br/><span style="color: var(--warning)" class="font-medium">診斷：Cpk 明顯高於 Ppk，代表存在批間中心偏移或戰役漂移。</span>' : ''}`;
+      } else {
+        noteEl.innerHTML = `<span class="font-semibold text-[var(--foreground)]">建議廠內工程內控界限（備註項）：</span><br/>${fmt(stat.lcl, param.digits + 1)} ~ ${fmt(stat.ucl, param.digits + 1)} ${param.unit}（基準均值 ${fmt(stat.mean, param.digits + 1)}）${state.excludeOoc && stat.excludedIndices.size ? `<br/><span style="color: var(--success)">已剔除 ${stat.excludedIndices.size} 筆特殊原因超限點後估算。</span>` : '<br/>可勾選上方「剔除 Rule 1 超限點」檢視乾淨基準。'}`;
+      }
+    }
+
+    function renderLotDetail(prod, param, stat) {
+      const idx = Math.min(Math.max(0, state.selectedLotIdx), prod.rows.length - 1);
+      const row = prod.rows[idx], f = stat.flags[idx], val = stat.rawVals[idx];
+      const badge = document.getElementById('lotDetailBadge');
+      if (f.some(x => x.rule === 1)) { badge.style.cssText = toneStyle('error'); badge.textContent = 'Rule 1 失控'; }
+      else if (f.length > 0) { badge.style.cssText = toneStyle('warning'); badge.textContent = '偏移/趨勢預警'; }
+      else { badge.style.cssText = toneStyle('success'); badge.textContent = '受控正常'; }
+
+      const extraKeys = prod.params.slice(0, 6).map(x => `<div class="flex justify-between gap-2 border-b border-[var(--border)] pb-1"><span>${x.key}</span><span class="tabular-nums font-medium text-[var(--foreground)]">${row[x.key]} ${x.unit}</span></div>`).join('');
+      document.getElementById('lotDetailBody').innerHTML = `
+        <div class="flex justify-between items-center pb-1.5 border-b border-[var(--border)]"><span class="font-bold text-sm text-[var(--foreground)]">${row.lot}</span><span>${row.date}</span></div>
+        <div class="grid grid-cols-2 gap-2 py-1">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded px-2.5 py-1.5"><div class="text-xs">當前值 (${param.key})</div><div class="font-bold text-sm text-[var(--foreground)] tabular-nums">${val} ${param.unit}</div></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded px-2.5 py-1.5"><div class="text-xs">組內 Z-score</div><div class="font-bold text-sm text-[var(--foreground)] tabular-nums">${stat.zScores[idx].toFixed(2)} σ</div></div>
+        </div>
+        ${f.length ? `<div class="p-2 rounded text-[var(--foreground)] space-y-0.5" style="background: color-mix(in srgb, var(--error) 10%, transparent); border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);">${f.map(x => `<div>• <strong>Rule ${x.rule}</strong>：${x.desc}</div>`).join('')}</div>` : ''}
+        ${row.note ? `<div class="text-xs">離心測試：<span class="font-medium text-[var(--foreground)]">${row.note}</span></div>` : ''}
+        <div class="space-y-1 pt-1">${extraKeys}</div>
+      `;
+    }
+
+    function renderOocAndTable(prod, param, stat) {
+      const oocEl = document.getElementById('oocList');
+      const items = [];
+      stat.flags.forEach((f, i) => {
+        if (f.length > 0) {
+          const isR1 = f.some(x => x.rule === 1);
+          items.push(`<div data-idx="${i}" class="cursor-pointer p-2 rounded border border-[var(--border)] table-row-hover flex items-start justify-between gap-2">
+            <div><div class="font-semibold text-[var(--foreground)]">${prod.rows[i].lot} <span class="font-normal text-[var(--muted-foreground)]">(${prod.rows[i].date})</span></div>
+            <div class="text-[var(--muted-foreground)]">${f.map(x => `Rule ${x.rule}: ${x.desc}`).join('；')}</div></div>
+            <span class="tabular-nums font-bold shrink-0" style="color: ${isR1 ? 'var(--error)' : 'var(--warning)'}">${stat.rawVals[i]}</span>
+          </div>`);
+        }
+      });
+      oocEl.innerHTML = items.join('') || `<div class="p-3 rounded border border-[var(--border)] font-medium" style="color: var(--success)">✓ 當前參數無偵測到 Nelson Rules 1–4 特殊原因異常，整體處於統計管制狀態。</div>`;
+      oocEl.querySelectorAll('div[data-idx]').forEach(el => el.addEventListener('click', () => { state.selectedLotIdx = Number(el.dataset.idx); renderSelectedView(); }));
+
+      const tbody = document.getElementById('lotTableBody');
+      tbody.innerHTML = prod.rows.map((r, i) => {
+        const f = stat.flags[i], hasR1 = f.some(x => x.rule === 1), hasW = f.length > 0 && !hasR1;
+        const badge = hasR1 ? `<span class="font-semibold" style="color: var(--error)">Rule 1 超限</span>` : (hasW ? `<span class="font-medium" style="color: var(--warning)">Rule ${f.map(x => x.rule).join(',')}</span>` : `<span style="color: var(--success)">受控</span>`);
+        return `<tr data-idx="${i}" class="cursor-pointer table-row-hover ${i === state.selectedLotIdx ? 'active-row' : ''}">
+          <td class="px-2.5 py-1.5 tabular-nums text-[var(--muted-foreground)]">${i + 1}</td>
+          <td class="px-2.5 py-1.5 font-medium whitespace-nowrap">${r.lot}</td>
+          <td class="px-2.5 py-1.5 whitespace-nowrap text-[var(--muted-foreground)]">${r.date}</td>
+          <td class="px-2.5 py-1.5 text-right tabular-nums font-medium">${stat.rawVals[i]}</td>
+          <td class="px-2.5 py-1.5 text-right tabular-nums text-[var(--muted-foreground)]">${stat.mrsAll[i] === null ? '—' : stat.mrsAll[i].toFixed(param.digits + 1)}</td>
+          <td class="px-2.5 py-1.5 text-right tabular-nums">${stat.zScores[i].toFixed(2)}</td>
+          <td class="px-2.5 py-1.5 whitespace-nowrap">${badge}</td>
+        </tr>`;
+      }).join('');
+      tbody.querySelectorAll('tr[data-idx]').forEach(tr => tr.addEventListener('click', () => { state.selectedLotIdx = Number(tr.dataset.idx); renderSelectedView(); }));
+    }
+
+    // =====================================================================
+    // 5. 渲染原始資料與 Excel 下載分頁
+    // =====================================================================
+    function renderDataView() {
+      document.getElementById('excelCardsGrid').innerHTML = PRODUCTS.map((p, idx) => `
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">${idx + 1}. ${p.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--card)] tabular-nums">${p.rows.length} 批 / ${p.formsCount} 張</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">${p.fullName}</p>
+            <p class="text-xs text-[var(--muted-foreground)]">生產期間：${p.period}</p>
+            <p class="text-xs text-[var(--muted-foreground)]">原檔名：${p.excelFile}</p>
+          </div>
+          <a href="${p.safePath}" download="${p.safeName}"
+            class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            下載 Excel (${p.safeName})
+          </a>
+        </div>
+      `).join('');
+
+      const rTabs = document.getElementById('rawDataTabs');
+      rTabs.innerHTML = PRODUCTS.map(p => `
+        <button type="button" data-rpid="${p.id}"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border cursor-pointer transition ${
+            p.id === state.rawProductId ? 'top-tab-active' : 'top-tab-idle'
+          }">${p.name} (${p.rows.length})</button>
+      `).join('');
+      rTabs.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => { state.rawProductId = btn.dataset.rpid; renderDataView(); });
+      });
+
+      const prod = PRODUCTS.find(p => p.id === state.rawProductId);
+      const cols = ['批號', '日期', ...prod.params.map(x => x.key + (x.unit ? ` (${x.unit})` : ''))];
+      const hasNote = prod.rows.some(r => r.note);
+      if (hasNote) cols.push('離心測試');
+
+      document.getElementById('rawDataTableWrap').innerHTML = `
+        <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+          <thead class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+            <tr>${cols.map((c, i) => `<th class="px-2.5 py-2 font-semibold whitespace-nowrap ${i >= 2 && !(hasNote && i === cols.length - 1) ? 'text-right' : ''}">${c}</th>`).join('')}</tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            ${prod.rows.map(r => `<tr class="table-row-hover">
+              <td class="px-2.5 py-1.5 font-medium whitespace-nowrap">${r.lot}</td>
+              <td class="px-2.5 py-1.5 whitespace-nowrap text-[var(--muted-foreground)]">${r.date}</td>
+              ${prod.params.map(x => `<td class="px-2.5 py-1.5 text-right tabular-nums">${r[x.key]}</td>`).join('')}
+              ${hasNote ? `<td class="px-2.5 py-1.5 whitespace-nowrap text-[var(--muted-foreground)]">${r.note || '—'}</td>` : ''}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // =====================================================================
+    // 6. Excel 相容 UTF-8 BOM CSV 匯出
+    // =====================================================================
+    function downloadCsv(filename, lines) {
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function csvEscape(v) { return `"${String(v ?? '').replace(/"/g, '""')}"`; }
+
+    function exportSummaryCsv(onlySpecs) {
+      const headers = ['產品名稱','來源Excel','樣本批數N','項目類型','檢驗參數','單位','規格類型','規格值','平均值X_bar','平均移動全距MR_bar','組內標準差sigma_within','整體標準差s','CV%','UCL_I','LCL_I','UCL_MR','Cp_Pp','Cpk_短期','Ppk_長期','實質Z_within','實質Z_overall','傳統Z_6sigma(+1.5)','DPMO_LT','預估良率%','能力等級','Rule1失控點數','預警點數'];
+      const lines = [headers.join(',')];
+      PRODUCTS.forEach(p => p.params.forEach(param => {
+        if (onlySpecs && !param.isSpec) return;
+        const st = computeIMR(p.rows, param, false);
+        lines.push([
+          p.fullName, p.excelFile, p.rows.length, param.isSpec ? '規格管制項' : '備註監控項',
+          param.label, param.unit || '', param.specType || '', param.specVal ?? '',
+          st.mean.toFixed(4), st.mrBar.toFixed(4), st.sigmaW.toFixed(4), st.s.toFixed(4), st.cv.toFixed(2),
+          st.ucl.toFixed(4), st.lcl.toFixed(4), st.uclMR.toFixed(4),
+          param.isSpec ? 'N/A(單邊)' : '',
+          st.cpk !== null ? st.cpk.toFixed(3) : '', st.ppk !== null ? st.ppk.toFixed(3) : '',
+          st.zW !== null ? st.zW.toFixed(3) : '', st.zO !== null ? st.zO.toFixed(3) : '',
+          st.z6s !== null ? st.z6s.toFixed(3) : '', st.dpmo !== null ? st.dpmo.toFixed(4) : '',
+          st.yieldPct !== null ? st.yieldPct.toFixed(6) : '', st.grade.code, st.rule1Count, st.warnCount
+        ].map(csvEscape).join(','));
+      }));
+      downloadCsv(onlySpecs ? '五大產品_六標準差規格能力彙整.csv' : '五大產品_全參數SPC與六標準差彙整.csv', lines);
+    }
+
+    function exportRawCsv() {
+      const allKeys = Array.from(new Set(PRODUCTS.flatMap(p => p.params.map(x => x.key))));
+      const headers = ['產品線', '產品全名', '批號', '檢驗日期', ...allKeys, '離心測試備註'];
+      const lines = [headers.map(csvEscape).join(',')];
+      PRODUCTS.forEach(p => p.rows.forEach(r => {
+        lines.push([p.name, p.fullName, r.lot, r.date, ...allKeys.map(k => r[k] ?? ''), r.note ?? ''].map(csvEscape).join(','));
+      }));
+      downloadCsv('五大產品_59批次原始檢驗數據彙整.csv', lines);
+    }
+
+    // =====================================================================
+    // 7. 頁籤、主題切換與事件綁定
+    // =====================================================================
+    function switchView(view) {
+      state.activeView = view;
+      ['dashboard', 'report', 'data'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.top-tab-btn').forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.classList.toggle('top-tab-active', active);
+        btn.classList.toggle('top-tab-idle', !active);
+      });
+      if (view === 'data') renderDataView();
+    }
+
+    function renderDashboard() {
+      renderTopKPIsAndMatrix();
+      renderControls();
+      renderSelectedView();
+    }
+
+    document.querySelectorAll('.top-tab-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+    document.getElementById('matrixFilterGrade').addEventListener('change', e => { state.matrixFilter = e.target.value; renderTopKPIsAndMatrix(); });
+    document.getElementById('paramSelect').addEventListener('change', e => { state.paramKey = e.target.value; state.selectedLotIdx = 0; renderDashboard(); });
+    document.getElementById('toggleExcludeOoc').addEventListener('change', e => { state.excludeOoc = e.target.checked; renderSelectedView(); });
+    document.getElementById('btnExportSpecCsv').addEventListener('click', () => exportSummaryCsv(true));
+    document.getElementById('btnExportAllCsv').addEventListener('click', () => exportSummaryCsv(false));
+    document.getElementById('btnExportRawCsv').addEventListener('click', () => exportRawCsv());
+    document.getElementById('btnThemeToggle').addEventListener('click', e => {
+      const dark = document.documentElement.classList.toggle('dark');
+      e.target.textContent = dark ? '切換淺色主題' : '切換深色主題';
+    });
+
+    renderDashboard();
+    renderDataView();
+  </script>
+</body>
+</html>
